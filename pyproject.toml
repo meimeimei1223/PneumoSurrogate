@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pneumosurrogate"
+version = "1.0.0"
+description = "Statistical surrogate of a fixed finite-element model of pneumoperitoneum: displacement of the skin, the abdominal-cavity wall and the underside of the diaphragm at 7-15 mmHg from a pre-insufflation CT and its TotalSegmentator labels (research use only)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT (code). Model and derived data: see LICENSE-DATA"}
+dependencies = ["numpy>=1.21", "scipy", "nibabel", "scikit-image"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+pneumo-predict = "pneumosurrogate.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["pneumosurrogate", "pneumosurrogate._research", "pneumosurrogate._path"]
+
+[tool.setuptools.package-data]
+"pneumosurrogate" = ["data/*.npz", "data/*.json", "REUSE_vendor.csv", "REUSE.md"]
+"pneumosurrogate._research" = ["*.json"]

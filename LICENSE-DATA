@@ -1,0 +1,9 @@
+License of the fitted model and derived data
+
+Applies to: src/pneumosurrogate/data/ (model_L2_01.npz, model_L2_02.npz, model_L2_03.npz, model_L2_04.npz, model_L2_05.npz, model_L2_parts.json, model_L2.json) and any data derived from them.
+
+LICENSE: CC-BY-4.0
+(Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/.
+To use Creative Commons Attribution-ShareAlike 4.0 instead, replace the line above with "LICENSE: CC-BY-SA-4.0" and the link with https://creativecommons.org/licenses/by-sa/4.0/.)
+
+Copyright (c) 2026 {{COPYRIGHT_HOLDER}}

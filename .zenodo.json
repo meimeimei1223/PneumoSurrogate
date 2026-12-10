@@ -1,0 +1,9 @@
+{
+  "title": "PneumoSurrogate 1.0.0",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "Statistical surrogate of a fixed finite-element model of pneumoperitoneum: displacement of the skin, the abdominal-cavity wall and the underside of the diaphragm at 7-15 mmHg from a pre-insufflation CT and its TotalSegmentator labels. Research use only.",
+  "creators": [{"name": "{{AUTHORS}}", "affiliation": "{{AFFILIATION}}"}],
+  "license": "MIT",
+  "doi": "{{DOI}}"
+}
