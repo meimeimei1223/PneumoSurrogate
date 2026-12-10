@@ -1,0 +1,212 @@
+{
+ "note": "Arrays of the fitted model. Each array is the concatenation, along the first axis and in the listed order, of its parts (file, member); an array with one part is stored whole.",
+ "files": [
+  "model_L2_01.npz",
+  "model_L2_02.npz",
+  "model_L2_03.npz",
+  "model_L2_04.npz",
+  "model_L2_05.npz"
+ ],
+ "arrays": {
+  "pose_template": {
+   "dtype": "float64",
+   "shape": [
+    10,
+    3
+   ],
+   "parts": [
+    [
+     "model_L2_01.npz",
+     "pose_template"
+    ]
+   ]
+  },
+  "grid": {
+   "dtype": "int64",
+   "shape": [
+    17969,
+    3
+   ],
+   "parts": [
+    [
+     "model_L2_01.npz",
+     "grid"
+    ]
+   ]
+  },
+  "keep": {
+   "dtype": "bool",
+   "shape": [
+    17969
+   ],
+   "parts": [
+    [
+     "model_L2_01.npz",
+     "keep"
+    ]
+   ]
+  },
+  "coef": {
+   "dtype": "float64",
+   "shape": [
+    80,
+    5
+   ],
+   "parts": [
+    [
+     "model_L2_01.npz",
+     "coef"
+    ]
+   ]
+  },
+  "y_sup": {
+   "dtype": "bool",
+   "shape": [
+    485163
+   ],
+   "parts": [
+    [
+     "model_L2_01.npz",
+     "y_sup"
+    ]
+   ]
+  },
+  "y_mean": {
+   "dtype": "float64",
+   "shape": [
+    485163
+   ],
+   "parts": [
+    [
+     "model_L2_01.npz",
+     "y_mean__p0"
+    ],
+    [
+     "model_L2_02.npz",
+     "y_mean__p1"
+    ]
+   ]
+  },
+  "y_vec": {
+   "dtype": "float64",
+   "shape": [
+    5,
+    485163
+   ],
+   "parts": [
+    [
+     "model_L2_01.npz",
+     "y_vec__p0"
+    ],
+    [
+     "model_L2_02.npz",
+     "y_vec__p1"
+    ],
+    [
+     "model_L2_03.npz",
+     "y_vec__p2"
+    ]
+   ]
+  },
+  "xtr_keep": {
+   "dtype": "float32",
+   "shape": [
+    145,
+    5459,
+    3
+   ],
+   "parts": [
+    [
+     "model_L2_02.npz",
+     "xtr_keep__p0"
+    ],
+    [
+     "model_L2_03.npz",
+     "xtr_keep__p1"
+    ],
+    [
+     "model_L2_04.npz",
+     "xtr_keep__p2"
+    ]
+   ]
+  },
+  "P_keep": {
+   "dtype": "bool",
+   "shape": [
+    16377
+   ],
+   "parts": [
+    [
+     "model_L2_04.npz",
+     "P_keep"
+    ]
+   ]
+  },
+  "P_mu": {
+   "dtype": "float64",
+   "shape": [
+    16377
+   ],
+   "parts": [
+    [
+     "model_L2_04.npz",
+     "P_mu"
+    ]
+   ]
+  },
+  "P_eig": {
+   "dtype": "float64",
+   "shape": [
+    120
+   ],
+   "parts": [
+    [
+     "model_L2_04.npz",
+     "P_eig"
+    ]
+   ]
+  },
+  "P_V": {
+   "dtype": "float64",
+   "shape": [
+    120,
+    16377
+   ],
+   "parts": [
+    [
+     "model_L2_04.npz",
+     "P_V__p0"
+    ],
+    [
+     "model_L2_05.npz",
+     "P_V__p1"
+    ]
+   ]
+  },
+  "P_sd": {
+   "dtype": "float64",
+   "shape": [
+    120
+   ],
+   "parts": [
+    [
+     "model_L2_05.npz",
+     "P_sd"
+    ]
+   ]
+  },
+  "P_tr": {
+   "dtype": "float64",
+   "shape": [
+    145,
+    120
+   ],
+   "parts": [
+    [
+     "model_L2_05.npz",
+     "P_tr"
+    ]
+   ]
+  }
+ }
+}

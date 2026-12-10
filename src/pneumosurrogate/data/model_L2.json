@@ -1,0 +1,58 @@
+{
+ "L": "L2",
+ "frame": "G2",
+ "pose": "P5",
+ "pose_names": [
+  "crest_left",
+  "crest_right",
+  "xiphoid_tip",
+  "G2_u0/6",
+  "G2_u1/6",
+  "G2_u2/6",
+  "G2_u3/6",
+  "G2_u4/6",
+  "G2_u5/6",
+  "G2_u6/6"
+ ],
+ "spine": [
+  "T3",
+  "T4",
+  "T5",
+  "T6",
+  "T7",
+  "T8",
+  "T9",
+  "T10",
+  "T11",
+  "T12",
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5"
+ ],
+ "kx": 80,
+ "alpha": 10.0,
+ "y_shape": [
+  9,
+  17969,
+  3
+ ],
+ "rows_G2": 21,
+ "L_G2_median_mm": 171.6670052576989,
+ "P_total": 752193695.27456,
+ "n_training_cases": 145,
+ "inner_mae_mm": 4.068151218094869,
+ "pressures_mmHg": [
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "note": "Frozen fit of the shape-PCA ridge regression (grid L, pose P5, frame G2) on all training cases; case names are not included."
+}
