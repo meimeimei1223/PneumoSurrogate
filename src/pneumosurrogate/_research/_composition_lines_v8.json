@@ -1,0 +1,35 @@
+{
+ "chest_right_air_frac": {
+  "median": 0.8182071345433383,
+  "raw_low": 0.6489047897950548,
+  "raw_high": 0.9875094792916217,
+  "side": "low",
+  "line_low": 0.649
+ },
+ "chest_left_air_frac": {
+  "median": 0.8041125452990757,
+  "raw_low": 0.6547439012399912,
+  "raw_high": 0.9534811893581603,
+  "side": "low",
+  "line_low": 0.655
+ },
+ "chest_air_ratio_right_over_left": {
+  "median": 1.2405682833861116,
+  "raw_low": 0.8976950932948211,
+  "raw_high": 1.714401334304856,
+  "side": "both",
+  "line_low": 0.898,
+  "line_high": 1.714
+ },
+ "abd_gas_in_gi_mL": {
+  "median": 171.11778259277352,
+  "raw_low": 37.20277651574996,
+  "raw_high": 787.0728548196222,
+  "side": "high",
+  "line_high": 787.0
+ },
+ "nodule_mass": {
+  "line_eq_diameter_mm_lt": 30.0,
+  "source": "hansell2008 (mass > 3 cm)"
+ }
+}
