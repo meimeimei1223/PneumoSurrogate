@@ -10,4 +10,4 @@
 - **Limits:** the FE model is a fixed construction (one set of material parameters); the surrogate inherits its assumptions. Not validated against measured insufflation.
   Not for clinical decisions.
 - **License:** code MIT; fitted model and derived data: LICENSE-DATA.
-- **Contact / authors:** {{AUTHORS}}.
+- **Contact / authors:** Meidai Kasai.
