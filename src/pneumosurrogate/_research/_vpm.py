@@ -69,7 +69,7 @@ class Geom:
 def load_labelmap(path, geom):
     img = nib.load(path)
     if tuple(img.shape[:3]) != geom.shape or not np.allclose(img.affine, geom.affine, atol=1e-3):
-        raise ValueError("ラベルの形か affine が CT と違う: %s" % path)
+        raise ValueError("label shape or affine differs from the CT: %s" % path)
     return np.asarray(img.dataobj).astype(np.uint8)
 
 
@@ -183,7 +183,7 @@ def deface_region(ct, geom, T, delta=DEFACE_DELTA, fill=FILL_VALUE, frac=None):
     f = np.asarray(frac) if frac is not None else fill_fraction_per_slice(ct, geom, fill)
     l1 = label_extent(T, ["vertebrae_L1"], geom)
     l5 = label_extent(T, ["vertebrae_L5"], geom)
-    rule = {DEFACE_V3_DELTA: "criteria.md v3 1.1", DEFACE_DELTA: "criteria.md v4 1.1"}.get(float(delta), "criteria.md 1.1 (差の線だけを変えた確かめ)")
+    rule = {DEFACE_V3_DELTA: "criteria.md v3 1.1", DEFACE_DELTA: "criteria.md v4 1.1"}.get(float(delta), "criteria.md 1.1 (other delta)")
     res = {"rule": rule, "fill_value": fill, "delta": float(delta), "frac_per_slice": f, "n_slices": 0}
     if l1 is None or l5 is None:
         res.update({"error": "NA:no_L1_or_L5", "mask": np.zeros(geom.shape, bool)})
@@ -316,7 +316,7 @@ def arms_vs_trunk(body, geom, z_ref):
     return res
 
 
-CRITERIA_VERSION = "criteria.md v7 (2026-11-17。v1 から：黒く消された断面の判定 D-038、その差の線 0.02 D-039、モデルの下の切り口 D-036、腹部だけの CT の体の外形の項目 1.3、上の切り口を解剖の目印で決める D-040、1.2 の胸水 20 mL 未満・心嚢水 50 mL 以下・腸の径を外す D-046)"
+CRITERIA_VERSION = "criteria v7"
 
 
 CRIT_LOWER_MIN_MM = 75.0
@@ -764,7 +764,7 @@ def mesh_grid(tissue, geom, z_top, z_75, h, tie_order=None):
         sub = np.compress(zsel, body, axis=axz)
         has = sub.any(axis=tuple(a for a in range(3) if a != ax))
         if not has.any():
-            raise ValueError("範囲の中に体の点が無い")
+            raise ValueError("no body points in the range")
         lo[w] = h * np.floor(c[has].min() / h + MESH_EPS)
         hi[w] = h * (np.floor(c[has].max() / h + MESH_EPS) + 1)
     nx = int(round((hi[0] - lo[0]) / h))
