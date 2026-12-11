@@ -66,4 +66,4 @@ The CT checks of the study (criteria 1.1, 1.2, 1.4) are recorded as cautions and
 | 15 mmHg | 4.22 (3.68-4.78) | 7.41 | -3.20 (-4.08 to -2.32) | 1.71 (4.08) |
 
 ## Citation
-See CITATION.cff. DOI: {{DOI}}.
+See CITATION.cff. Release 1.0.0 is archived on Zenodo; its DOI is given on the repository page.

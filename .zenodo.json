@@ -3,7 +3,12 @@
   "upload_type": "software",
   "version": "1.0.0",
   "description": "Statistical surrogate of a fixed finite-element model of pneumoperitoneum: displacement of the skin, the abdominal-cavity wall and the underside of the diaphragm at 7-15 mmHg from a pre-insufflation CT and its TotalSegmentator labels. Research use only.",
-  "creators": [{"name": "Meidai Kasai", "affiliation": "Independent Researcher"}],
-  "license": "MIT",
-  "doi": "{{DOI}}"
+  "creators": [
+    {
+      "name": "Kasai, Meidai",
+      "affiliation": "Independent Researcher",
+      "orcid": "0000-0002-4899-5663"
+    }
+  ],
+  "license": "mit"
 }

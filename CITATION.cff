@@ -4,6 +4,7 @@ title: "PneumoSurrogate"
 version: "1.0.0"
 license: MIT
 authors:
-  - name: "Meidai Kasai"
+  - family-names: "Kasai"
+    given-names: "Meidai"
     affiliation: "Independent Researcher"
-doi: "{{DOI}}"
+    orcid: "https://orcid.org/0000-0002-4899-5663"
