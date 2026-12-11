@@ -51,7 +51,7 @@ class Geom:
 def load_labelmap(path, geom):
     img = nib.load(path)
     if tuple(img.shape[:3]) != geom.shape or not np.allclose(img.affine, geom.affine, atol=1e-3):
-        raise ValueError("ラベルの形か affine が CT と違う: %s" % path)
+        raise ValueError("label shape or affine differs from the CT: %s" % path)
     return np.asarray(img.dataobj).astype(np.uint8)
 
 
