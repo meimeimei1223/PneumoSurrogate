@@ -1,5 +1,15 @@
 # PneumoSurrogate
 
+## 194-person study | 10-landmark alignment
+
+[Inference code and fitted model](PneumoSurrogate194/README.md) · [Reproduce Table 1, Figure 1 and paired confidence intervals](PneumoSurrogate194/evaluation/README.md)
+
+For this study, use the files inside the **PneumoSurrogate194** directory. The input is one preinsufflation CT. The model predicts displacements at 12 and 15 mmHg relative to a finite element simulation. Inference uses a model fitted to all 194 individuals. The evaluation data come from leave-one-out models fitted to 193 individuals per fold.
+
+The package metadata, installation commands and archived releases for v1.0.0 below refer to the earlier 145-person study. The two models have different pressure ranges, alignment and regression methods. The earlier DOI identifies only that release.
+
+## Earlier 145-person study | v1.0.0
+
 PneumoSurrogate reproduces, from a pre-insufflation CT, the displacement that a **fixed finite-element (FE) model of pneumoperitoneum** computes for the skin, the
 abdominal-cavity wall and the underside of the diaphragm at 7-15 mmHg. It is a statistical surrogate of that FE model: it predicts what the FE model would give,
 **not** the displacement measured during an actual insufflation. Research use only; not a medical device.

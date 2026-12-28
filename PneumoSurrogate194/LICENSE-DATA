@@ -1,0 +1,19 @@
+PneumoSurrogate194 model parameters
+Copyright (c) 2026 Meidai Kasai
+
+The fitted parameters in lib/weights.npz, evaluation/position_errors_mm.csv
+and evaluation/bootstrap_counts.npz are licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Credit Meidai Kasai for the 194-person model and indicate changes.
+Training images were drawn from the defaced images in
+Gatidis S, Kuestner T (2022). A whole-body FDG-PET/CT dataset with manually
+annotated tumor lesions (FDG-PET-CT-Lesions) (Version 2) [dataset].
+The Cancer Imaging Archive. https://doi.org/10.7937/gkr0-xv29
+Image license: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+The CTs were segmented and used to derive surface coordinates, finite
+element displacements, and fitted statistical parameters. The original
+images, segmentations, individual shapes and FEM fields are excluded. Third-party
+software and segmentation weights retain their respective terms.

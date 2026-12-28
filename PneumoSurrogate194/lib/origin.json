@@ -1,0 +1,17 @@
+{
+  "version": "20261227-rigid10-pcr-xyz",
+  "n": 194,
+  "pressures_mmHg": [
+    15,
+    12
+  ],
+  "points": 8520,
+  "n_shape_pcs": 23,
+  "alignment": "Rotation and translation from same 10 landmarks. Row vectors x @ R + t. Displacements rotate only.",
+  "outputs": "OLS on all shape scores, intercept first. Direct displacement XYZ in mm.",
+  "weights_sha256": "2aa3cb720280dd7bd55895b5ad2c4dc10179cac104652f99d6e288d8f7af3718",
+  "train_code_sha256": "c717c9ad2f192d6d07e57e32a5a37efadc2c913349c4d9ece0be9ab7770d59bc",
+  "alignment_sha256": "5ba14a882b819a149196e93bb6cf59746784cc97f8a296fcf488ede24a811626",
+  "preprocess_sha256": "b9c917f2a3bfad5183150372ac8db0574969ecf671089b403ed9d3473b6c98b4",
+  "cohort_sha256": "89e21daab526c9c30db6f95a8d186b49e22b31089c255aba4935bfe32270fae2"
+}
