@@ -17,6 +17,8 @@ def main():
     hashes=json.loads((root/'files.sha256.json').read_text(encoding='utf-8'))
     for name, digest in hashes.items():
         need(hashlib.sha256((root/name).read_bytes()).hexdigest() == digest, f"Different file: {name}")
+    need(version('nnunetv2')=='2.7.0','Expected nnunetv2 2.7.0')
+    need(not os.environ.get('TOTALSEG_WEIGHTS_PATH'),'Unset TOTALSEG_WEIGHTS_PATH')
     import numpy as np
     from lib.predict import _infer_raw
     from lib.abdominal import tasks
@@ -44,6 +46,12 @@ def main():
     need(config.get('send_usage_stats') is False,'TS usage reporting must be disabled')
     for i in (291,292,293,294,295,297,298,299,300,315,343):
         need(any((home/'nnunet/results').glob(f'Dataset{i}_*')),f'Missing TS dataset {i}')
+    from lib.shared_grid import datasets
+    for i in datasets:
+        chk=list((home/'nnunet/results').glob(f'Dataset{i}_*/**/fold_0/checkpoint_final.pth'))
+        need(len(chk)==1,f'Expected one fold 0 checkpoint for TS dataset {i}')
+        for name in ('dataset.json','plans.json'):
+            need((chk[0].parents[1]/name).is_file(),f'Missing {name} for TS dataset {i}')
     print('Preflight OK',torch.cuda.get_device_name(0),', '.join(tasks))
     print('No CT has been processed. Inspect preview.png after running run.py.')
 

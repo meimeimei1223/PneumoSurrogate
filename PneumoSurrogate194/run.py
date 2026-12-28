@@ -46,7 +46,7 @@ def prepare(path,d,info,assume_mm):
     ensure(np.allclose(ref.affine,im.affine,atol=1e-4,rtol=0),'The image affine changed')
     return ref
 
-def segment(d,im):
+def segment(d,im,args):
     home=Path(os.environ.get('TOTALSEG_HOME_DIR',Path.home()/'.totalsegmentator')).resolve()
     config=json.loads((home/'config.json').read_text())
     ensure(not config['send_usage_stats'],'Disable TotalSegmentator usage reporting first')
@@ -55,6 +55,9 @@ def segment(d,im):
     env=dict(os.environ,PATH=str(Path(sys.executable).parent)+':'+os.environ['PATH'],
              TOTALSEG_HOME_DIR=str(home),CUBLAS_WORKSPACE_CONFIG=':4096:8',
              PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='4')
+    if not args.standard:
+        from lib.shared_grid import shared_segment
+        return shared_segment(d,im,home,env,tasks,args.reuse,args.reuse_tasks)
     for task in tasks:
         print('TS',task,flush=True)
         dest=d/(task+'.nii.gz')
@@ -98,7 +101,15 @@ def main():
     parser.add_argument('--ct',required=True,type=Path,help='One preinsufflation 3D NIfTI CT in HU')
     parser.add_argument('--out',required=True,type=Path,help='New output directory')
     parser.add_argument('--assume-mm',action='store_true',help='Only for unknown units independently verified as mm')
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument('--standard',action='store_true',help='Start a separate TotalSegmentator process per task')
+    modes.add_argument('--reuse',type=Path,help='Prior successful output for the identical CT from this version')
+    parser.add_argument('--reuse-tasks',nargs='+',choices=tasks,help='Limit reuse to these tasks')
     args=parser.parse_args()
+    if args.reuse_tasks and not args.reuse:
+        parser.error('--reuse-tasks requires --reuse')
+    if os.environ.get('TOTALSEG_WEIGHTS_PATH'):
+        parser.error('Unset TOTALSEG_WEIGHTS_PATH and set TOTALSEG_HOME_DIR instead')
     os.umask(0o077)
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
@@ -112,7 +123,7 @@ def main():
         ensure(info['ts_version']=='2.18.0','Use TotalSegmentator 2.18.0')
         im=prepare(args.ct,d,info,args.assume_mm)
         info['stage']='segmentation'
-        segment(d,im)
+        segment(d,im,args)
         info['stage']='features_and_prediction'
         predict_one(d,out,info)
         info.update(status='ok',stage='review')
