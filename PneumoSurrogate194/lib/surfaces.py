@@ -5,10 +5,19 @@ from scipy import ndimage
 from skimage.measure import marching_cubes
 from . import constants as C
 CHEST = {"total": ("lung_upper_lobe_left", "lung_lower_lobe_left", "lung_upper_lobe_right", "lung_middle_lobe_right", "lung_lower_lobe_right", "heart", "trachea"),
-         "trunk_cavities": ("pericardium", "mediastinum"),
+         "trunk_cavities": ("mediastinum",),
          "pleural_pericard_effusion": ("pleural_effusion", "pericardial_effusion")}
 
 ST26 = np.ones((3, 3, 3), bool)
+
+def restrict_pericardium(heart, pericardium):
+    """Keep pericardium only inside the axis-aligned heart box, without padding."""
+    mask = np.zeros_like(pericardium, dtype=bool)
+    box = ndimage.find_objects(heart.astype(np.uint8), max_label=1)[0]
+    if box is not None:
+        mask[box] = pericardium[box]
+    return mask
+
 
 def canon(path):
     img = nib.as_closest_canonical(nib.load(path))
@@ -93,8 +102,10 @@ def lmesh(labels, body_path=None):
     lo, hi = np.maximum(lo, 0), np.minimum(hi, shape)
     bx = tuple(slice(a, b) for a, b in zip(lo, hi))
     S = np.zeros(tuple(hi - lo), bool)
-    tot = np.asanyarray(canon(labels["total"])[0].dataobj)[bx]
-    S |= np.isin(tot, ids("total", CHEST["total"]))
+    tot = np.asanyarray(canon(labels["total"])[0].dataobj)
+    S |= np.isin(tot[bx], ids("total", CHEST["total"]))
+    S |= restrict_pericardium(tot == ids("total", ["heart"])[0],
+                              tc == ids("trunk_cavities", ["pericardium"])[0])[bx]
     del tot
     S |= np.isin(tc[bx], ids("trunk_cavities", CHEST["trunk_cavities"]))
     pe = labels.get("pleural_pericard_effusion")

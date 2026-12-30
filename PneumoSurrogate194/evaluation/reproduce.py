@@ -1,10 +1,6 @@
-"""Reproduce the two pressure columns in Table 1, paired intervals and Figure 1.
-
-Run python reproduce.py from any directory. NumPy and Matplotlib are required.
-One CSV row holds six mean position errors for the same held-out individual.
-For both pressures, all methods use the same anterior abdominal wall points.
+"""Check Table 1 and the paired intervals from the current aggregate evaluation.
+Use --legacy only for the earlier evaluation and figure.
 """
-
 from pathlib import Path
 import argparse
 import csv
@@ -74,12 +70,40 @@ def plot(data, output):
         plt.close(fig)
 
 
+def current():
+    results = {}
+    with np.load(HERE / "group_results.npz", allow_pickle=False) as z:
+        if z["n"].tolist() != [194]:
+            raise ValueError("Unexpected cohort size")
+        for p in PRESSURES:
+            totals = z[f"sums_{p}"]
+            if totals.shape != (3,) or not np.isfinite(totals).all():
+                raise ValueError("Expected three sums")
+            baseline, full, abdominal = means = totals / 194
+            results[p] = {"means": means.tolist()}
+            for metric, value in (("reduction", baseline - full), ("increase", abdominal - full)):
+                boot = z[f"{metric}_{p}"]
+                if boot.shape != (2000,) or not np.isfinite(boot).all():
+                    raise ValueError("Expected 2,000 bootstrap means")
+                limits = np.quantile(boot, [0.025, 0.975], method="linear")
+                results[p][metric] = [value, *limits]
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--figure", type=Path, help="New PNG file for the 15 mmHg scatter plot")
+    parser.add_argument("--legacy", action="store_true", help="2026-12-28 data only")
     options = parser.parse_args()
-    data, counts = read_inputs(HERE)
-    stats = estimates(data, counts)
+    if options.legacy:
+        print("Legacy results for 2026-12-28")
+        data, counts = read_inputs(HERE)
+        stats = estimates(data, counts)
+    else:
+        if options.figure:
+            parser.error("Current release contains aggregate data only. --figure requires --legacy.")
+        print("Current results for 2026-12-30")
+        stats = current()
     print("Mean anterior abdominal wall position error (mm)")
     print("Method                         15 mmHg    12 mmHg")
     for i, name in enumerate(("Mean displacement, full CT", "Regression, full CT", "Regression, abdominal CT")):

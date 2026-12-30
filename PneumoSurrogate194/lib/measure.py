@@ -404,6 +404,33 @@ VERT_RIB_MM_V221 = 45.0
 
 VERT_SACRAL_FRAC_V221 = 0.9
 
+def _sacral_indices(bodies):
+    return [i for i, b in enumerate(bodies)
+            if b["mix"].get("S1", 0) + b["mix"].get("sacrum", 0) >= VERT_SACRAL_FRAC_V221]
+
+
+def _separate_l5(bodies, counts, labels, sac, minimum, describe):
+    """Try one unambiguous sacrum-to-L5 boundary only after a failed first pass."""
+    changes = []
+    for i, body in enumerate(bodies):
+        s, e = body["k0"], body["k1"]
+        sacral = np.array([sum(labels[z].get(k, 0) for k in sac) for z in range(s, e + 1)])
+        side = np.sign(2 * sacral - counts[s:e + 1])
+        edges = np.flatnonzero(np.diff(side))
+        if len(edges) != 1 or side[0] != 1 or side[-1] != -1:
+            continue
+        cut = s + int(edges[0]) + 1
+        if min(cut - s, e + 1 - cut) >= minimum:
+            changes.append((i, s, cut, e))
+    if len(changes) != 1:
+        return bodies
+    i, s, cut, e = changes[0]
+    lower, upper = describe(s, cut - 1), describe(cut, e)
+    if upper["ts"] != "L5" or _sacral_indices([lower, upper]) != [0]:
+        return bodies
+    return bodies[:i] + [lower, upper] + bodies[i + 1:]
+
+
 def meas_vertebral_bodies_v221(T, xs, ys, zs, inv_t):
 
 
@@ -462,26 +489,28 @@ def meas_vertebral_bodies_v221(T, xs, ys, zs, inv_t):
             on[s:e + 1] = False
     inv = {v: k for k, v in inv_t.items()}
     rib_ids = [v for k2, v in inv_t.items() if k2.startswith("rib_left_") or k2.startswith("rib_right_")]
-    out = []
-    for s, e in runs(on):
+    def describe(s, e):
         tot = {}
         for k in range(s, e + 1):
             for a, b in lab_of[k].items():
                 tot[a] = tot.get(a, 0) + b
-        if not tot:
-            continue
         top = max(tot, key=tot.get)
         ssum = sum(tot.values())
         nrib = 0
         for k in range(s, e + 1):
             near = (X - xb[k]) ** 2 + (Y - yb[k]) ** 2 <= VERT_RIB_MM_V221 ** 2
             nrib += int(np.isin(T[:, :, k][near], rib_ids).sum())
-        out.append(dict(k0=int(s), k1=int(e), z_lo=float(zs[s]), z_hi=float(zs[e]), ts=inv[top].replace("vertebrae_", ""), frac=round(tot[top] / ssum, 3), n_rib=nrib,
+        return dict(k0=int(s), k1=int(e), z_lo=float(zs[s]), z_hi=float(zs[e]), ts=inv[top].replace("vertebrae_", ""), frac=round(tot[top] / ssum, 3), n_rib=nrib,
                         mix={inv[a].replace("vertebrae_", ""): round(b / ssum, 3) for a, b in sorted(tot.items(), key=lambda t: -t[1]) if b / ssum >= 0.05},
-                        x_b=float(xb[(s + e) // 2]), y_b=float(yb[(s + e) // 2])))
-    isac = [i for i, b in enumerate(out) if b["mix"].get("S1", 0) + b["mix"].get("sacrum", 0) >= VERT_SACRAL_FRAC_V221]
+                        x_b=float(xb[(s + e) // 2]), y_b=float(yb[(s + e) // 2]))
+    out = [describe(s, e) for s, e in runs(on)]
+    isac = _sacral_indices(out)
+    retry = not isac
+    if retry:
+        out = _separate_l5(out, n, lab_of, sac, mn, describe)
+        isac = _sacral_indices(out)
     if not isac:
-        return dict(bodies=out, xb=xb.tolist(), yb=yb.tolist(), state="no_sacrum")
+        return dict(bodies=out, xb=xb.tolist(), yb=yb.tolist(), state="no_sacrum", sacrum_retry=True)
     i0 = max(isac)
     for j, b in enumerate(out[i0 + 1:]):
         b["count"] = VERT_COUNT_V221[j] if j < len(VERT_COUNT_V221) else "?"
@@ -491,4 +520,4 @@ def meas_vertebral_bodies_v221(T, xs, ys, zs, inv_t):
     ribbed = [b for b in out[i0 + 1:] if b["n_rib"] >= 50]
     low_rib = ribbed[0]["count"] if ribbed else None
     return dict(bodies=out, xb=xb.tolist(), yb=yb.tolist(), state="same" if not diff else "differ", n_differ=len(diff),
-                lowest_rib_body=low_rib, rib_agrees=(low_rib == "T12"))
+                lowest_rib_body=low_rib, rib_agrees=(low_rib == "T12"), sacrum_retry=retry)

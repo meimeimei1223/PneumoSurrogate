@@ -32,7 +32,7 @@ def features(d):
     ct=d/'ct.nii.gz';labels={k:str(d/(k+'.nii.gz'))for k in tasks}
     lm=r.LM.measure(str(ct),labels['total'])
     inside=interior(nib.load(ct))
-    info=dict(crest_left=bool(lm['visible']['crest_left']),crest_right=bool(lm['visible']['crest_right']),
+    info=dict(sacrum_retry=lm.get('sacrum_retry',False),crest_left=bool(lm['visible']['crest_left']),crest_right=bool(lm['visible']['crest_right']),
         xiphoid=bool(lm['visible']['xiphoid_tip']),sternum=(lm.get('xiphoid')or{}).get('state','unknown'))
     setup,state=locate(lm,inside)
     if setup is None:return None,dict(info,state=state)

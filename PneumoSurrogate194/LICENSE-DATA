@@ -1,7 +1,8 @@
 PneumoSurrogate194 model parameters
 Copyright (c) 2026 Meidai Kasai
 
-The fitted parameters in lib/weights.npz, evaluation/position_errors_mm.csv
+The fitted parameters in lib/weights.npz, evaluation/group_results.npz,
+evaluation/position_errors_mm.csv
 and evaluation/bootstrap_counts.npz are licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/
