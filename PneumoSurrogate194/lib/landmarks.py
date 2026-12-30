@@ -166,7 +166,6 @@ def measure(ct, total, body=None, vb=None, valid=None, xiph=True):
         out["bodies"] = []
     else:
         out["bodies_state"] = r["state"]
-        out["sacrum_retry"] = r["sacrum_retry"]
         ids = [inv_t["vertebrae_%s" % n] for n in ["C%d" % i for i in range(1, 8)] + ["T%d" % i for i in range(1, 13)] + ["L%d" % i for i in range(1, 6)]] + [inv_t["vertebrae_S1"], inv_t["sacrum"]]
         vbx = None
         if vb is not None:

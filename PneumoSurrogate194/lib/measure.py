@@ -402,33 +402,17 @@ VERT_MIN_LEN_MM_V221 = 8.0
 
 VERT_RIB_MM_V221 = 45.0
 
-VERT_SACRAL_FRAC_V221 = 0.9
-
-def _sacral_indices(bodies):
-    return [i for i, b in enumerate(bodies)
-            if b["mix"].get("S1", 0) + b["mix"].get("sacrum", 0) >= VERT_SACRAL_FRAC_V221]
-
-
-def _separate_l5(bodies, counts, labels, sac, minimum, describe):
-    """Try one unambiguous sacrum-to-L5 boundary only after a failed first pass."""
-    changes = []
-    for i, body in enumerate(bodies):
-        s, e = body["k0"], body["k1"]
-        sacral = np.array([sum(labels[z].get(k, 0) for k in sac) for z in range(s, e + 1)])
-        side = np.sign(2 * sacral - counts[s:e + 1])
-        edges = np.flatnonzero(np.diff(side))
-        if len(edges) != 1 or side[0] != 1 or side[-1] != -1:
-            continue
-        cut = s + int(edges[0]) + 1
-        if min(cut - s, e + 1 - cut) >= minimum:
-            changes.append((i, s, cut, e))
-    if len(changes) != 1:
-        return bodies
-    i, s, cut, e = changes[0]
-    lower, upper = describe(s, cut - 1), describe(cut, e)
-    if upper["ts"] != "L5" or _sacral_indices([lower, upper]) != [0]:
-        return bodies
-    return bodies[:i] + [lower, upper] + bodies[i + 1:]
+def _first_l5(labels, sac, l5):
+    """Return the first L5-dominant level above a sacral level (caudal to cranial)."""
+    seen_sacrum = False
+    for k, row in enumerate(labels):
+        lower = sum(row.get(code, 0) for code in sac)
+        upper = row.get(l5, 0)
+        if lower > upper:
+            seen_sacrum = True
+        elif seen_sacrum and upper > lower:
+            return k
+    return None
 
 
 def meas_vertebral_bodies_v221(T, xs, ys, zs, inv_t):
@@ -469,6 +453,9 @@ def meas_vertebral_bodies_v221(T, xs, ys, zs, inv_t):
         n[k] = len(sl)
         u, cnt = np.unique(sl, return_counts=True)
         lab_of.append({int(a): int(b) for a, b in zip(u, cnt)})
+    cut = _first_l5(lab_of, sac, inv_t["vertebrae_L5"])
+    if cut is None:
+        return dict(bodies=[], xb=xb.tolist(), yb=yb.tolist(), state="no_sacrum_l5_boundary")
     thr = VERT_ON_FRAC_V221 * np.percentile(n[n > 0], 90)
     on = n >= thr
 
@@ -503,21 +490,20 @@ def meas_vertebral_bodies_v221(T, xs, ys, zs, inv_t):
         return dict(k0=int(s), k1=int(e), z_lo=float(zs[s]), z_hi=float(zs[e]), ts=inv[top].replace("vertebrae_", ""), frac=round(tot[top] / ssum, 3), n_rib=nrib,
                         mix={inv[a].replace("vertebrae_", ""): round(b / ssum, 3) for a, b in sorted(tot.items(), key=lambda t: -t[1]) if b / ssum >= 0.05},
                         x_b=float(xb[(s + e) // 2]), y_b=float(yb[(s + e) // 2]))
-    out = [describe(s, e) for s, e in runs(on)]
-    isac = _sacral_indices(out)
-    retry = not isac
-    if retry:
-        out = _separate_l5(out, n, lab_of, sac, mn, describe)
-        isac = _sacral_indices(out)
-    if not isac:
-        return dict(bodies=out, xb=xb.tolist(), yb=yb.tolist(), state="no_sacrum", sacrum_retry=True)
-    i0 = max(isac)
-    for j, b in enumerate(out[i0 + 1:]):
-        b["count"] = VERT_COUNT_V221[j] if j < len(VERT_COUNT_V221) else "?"
-    for b in out[:i0 + 1]:
+    # Split at the TS boundary first. Apply the same minimum length to each
+    # retained vertebral interval above the cut, even when bone is continuous.
+    intervals = runs(on)
+    below = [describe(s, min(e, cut-1)) for s, e in intervals if s < cut]
+    above = [describe(max(s, cut), e) for s, e in intervals if e - max(s, cut) + 1 >= mn]
+    if not below:
+        return dict(bodies=[], xb=xb.tolist(), yb=yb.tolist(), state="no_sacrum")
+    for b in below:
         b["count"] = "sacral"
+    for j, b in enumerate(above):
+        b["count"] = VERT_COUNT_V221[j] if j < len(VERT_COUNT_V221) else "?"
+    out = below + above
     diff = [b for b in out if b.get("count") in VERT_COUNT_V221 and b["count"] != b["ts"]]
-    ribbed = [b for b in out[i0 + 1:] if b["n_rib"] >= 50]
+    ribbed = [b for b in above if b["n_rib"] >= 50]
     low_rib = ribbed[0]["count"] if ribbed else None
     return dict(bodies=out, xb=xb.tolist(), yb=yb.tolist(), state="same" if not diff else "differ", n_differ=len(diff),
-                lowest_rib_body=low_rib, rib_agrees=(low_rib == "T12"), sacrum_retry=retry)
+                lowest_rib_body=low_rib, rib_agrees=(low_rib == "T12"))

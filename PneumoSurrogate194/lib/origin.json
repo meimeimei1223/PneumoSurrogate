@@ -1,5 +1,5 @@
 {
-  "version": "20261230-rigid10-pcr-xyz",
+  "version": "20261230-l5-rigid10-pcr-xyz",
   "n": 194,
   "pressures_mmHg": [
     15,
@@ -9,20 +9,20 @@
   "n_shape_pcs": 23,
   "alignment": "Rotation and translation from same 10 landmarks. Row vectors x @ R + t. Displacements rotate only.",
   "outputs": "OLS on all shape scores, intercept first. Direct displacement XYZ in mm.",
-  "weights_sha256": "9ef33225ba68a9e3e6a0476a70ec56de2409970a57346128c57c84b2f259d299",
+  "weights_sha256": "cd602900636e357cc699d10c4a20066a31d97868e13f70879e066dd7e18bfba7",
   "train_code_sha256": "c717c9ad2f192d6d07e57e32a5a37efadc2c913349c4d9ece0be9ab7770d59bc",
-  "fit_driver_sha256": "9de94c2af70457f7ed52850220ee63c0d9b25b238781fa2cf3a8ad3fa2c5cf69",
-  "alignment_sha256": "fd5b17a920d7ce45642c6fe3652e4aea10d73d8fb530df1358090c7ac84506ca",
+  "fit_driver_sha256": "650e659e34344c2f5a01c67de44bf484d7cb223b83c32aa6d890da154b9b0b28",
+  "alignment_sha256": "fd00e75c1d61b6879df392527b532f87c7c8476801e6e8209dcf1956e1eff923",
   "preprocessing_sha256": {
-    "measure.py": "dc23cbf2feed31165f66917c5c0e9632739e8b5116a7f14d1d1aaf7e88d38def",
-    "landmarks.py": "0d666a30ebf2b81c1b4bb973494dbbacc1cfbea26aadbfe1b58ff38d9a050c5d",
-    "abdominal.py": "32796ccdd5a33f84055918aa947ce4b13d883f9200b2e585cea77b8615c1f679",
+    "measure.py": "64024751738b6946410c2a105ee58fe497508e359be31ad722771a9289747dd4",
+    "landmarks.py": "7b1cac6d79fe167b209a2d395d9dbbc6e12a4437eb85e623bd80d19ed9215561",
+    "abdominal.py": "4cc095b40031a0c26edf334624e3a17a51d18eaac2244bf6c9dc03af5b603e60",
     "geometry.py": "4bf12ac3d8cf9da85e34e99933a12dfaf1c0adbce4bc3bcd8c02e14822e4098d",
     "sampling.py": "e6a3db7864b207648ac33d98e9d8c2d4994ae8bf0ee42d0f95004dc440777aae",
     "pose.py": "3d8ed2a6db28bb51b408fbf1ac912bc060b366054b8023bf54d315bbadd64834",
     "surfaces.py": "b4ff47798e08a4628848128a115c5f1044d9bcdc2a59b8f1f8e479dbe0f40a83"
   },
-  "preprocess_sha256": "6435926fff2b998e3d1b77b1421b38effe701f3afb5e68548bec23326e3ef31a",
-  "cohort": "194 full scans, 10 landmarks, heart-box restriction, conditional sacral check",
+  "preprocess_sha256": "7b9ff217082f9085c2563b7f436ec4893e57a44c9edb4d28eac0e195dca7c331",
+  "cohort": "194 full scans, 10 landmarks, heart-box restriction, sacrum\u2013L5 boundary determined first on each scan",
   "test_crop": "Pubic symphysis superior margin to the more cranial of xiphoid tip + 60 mm and liver dome + 20 mm. Evaluation only."
 }

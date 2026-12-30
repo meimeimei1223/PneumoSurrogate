@@ -102,7 +102,7 @@ def main():
     else:
         if options.figure:
             parser.error("Current release contains aggregate data only. --figure requires --legacy.")
-        print("Current results for 2026-12-30")
+        print("Current results for 2026-12-30 (L5 boundary first)")
         stats = current()
     print("Mean anterior abdominal wall position error (mm)")
     print("Method                         15 mmHg    12 mmHg")

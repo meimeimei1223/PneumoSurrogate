@@ -4,13 +4,13 @@ Predict surface displacements at 12 and 15 mmHg from a single preinsufflation CT
 
 This directory is self-contained. The 194-person model uses ten landmarks for both rotation and translation and regresses three displacement components on 23 shape scores. The earlier v1.0.0 model used 145 individuals and a different pressure range and regression method. Keep each version's files together.
 
-## December 30, 2026 update
+## December 30, 2026 update (L5 boundary first)
 
 Use the new code and fitted parameters together. Previous output directories cannot be reused across versions. The model was refitted on all 194 full scans. The input and output coordinates remain RAS+ in mm.
 
 The inferior diaphragmatic surface is estimated from the abdominal cavity boundary near thoracic structures. Only pericardium voxels inside the axis-aligned bounding box of the segmented heart contribute. If no heart is segmented, pericardium voxels are ignored. The heart, mediastinum and other thoracic labels remain separate inputs to the boundary test.
 
-The first pass requires a sacral fraction of at least 90% in a continuous vertebral interval. Only if that pass fails does the code test for one sustained transition from predominantly sacral labels to predominantly vertebral labels. It splits at that boundary only if both segments meet the length requirement, the caudal segment passes the original sacral test and L5 is the leading label above it. Ambiguous results still fail. Check `sacrum_retry` in `status.json` and inspect the landmarks.
+The code locates the sacrum–L5 boundary first on every scan. In a central region of each axial slice, it looks for the first slice where L5 outnumbers S1 and sacrum combined after a slice with the reverse pattern, moving cranially. Above this boundary, continuous intervals of vertebral bone define centers for the alignment curve. Adjacent vertebrae can share one interval. Inspect the landmarks before using a result. The status field `l5_boundary` records the method (`ts_first`).
 
 ## Verify the paper
 
@@ -27,7 +27,7 @@ python -m pip install numpy==2.4.4 scipy==1.17.1
 python example.py
 ```
 
-The example uses the fitted mean shape. Each pressure should give 8,520 points. The first displacement in mm should be approximately (0.0609, 4.5171, −2.5369) at 12 mmHg and (0.0635, 4.9928, −3.1094) at 15 mmHg. These are software checks. They do not estimate prediction error.
+The example uses the fitted mean shape. Each pressure should give 8,520 points. The first displacement in mm should be approximately (0.0609, 4.5171, −2.5369) at 12 mmHg and (0.0636, 4.9928, −3.1093) at 15 mmHg. These are software checks. They do not estimate prediction error.
 
 ## Set up CT segmentation
 
@@ -88,7 +88,7 @@ See `work/segments.json` for computed and reused masks, and `work/worker.json` f
 
 The distributed model was fitted to all 194 individuals. The study estimated error using 194 separate models, each trained on 193 individuals. For the updated model, we provide aggregate error sums and paired bootstrap means. The package does not include the scans, per-person surface coordinates, FEM fields or segmentation weights needed to repeat the full analysis.
 
-Cite Meidai Kasai, *PneumoSurrogate194*, model version `20261230-rigid10-pcr-xyz`, and the following sources.
+Cite Meidai Kasai, *PneumoSurrogate194*, model version `20261230-l5-rigid10-pcr-xyz`, and the following sources.
 
 - Gatidis S, Kuestner T (2022). A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions) (Version 2) [dataset]. The Cancer Imaging Archive. [Defaced CT images](https://www.cancerimagingarchive.net/collection/fdg-pet-ct-lesions/), [DOI](https://doi.org/10.7937/gkr0-xv29).
 - Wasserthal J et al. TotalSegmentator. Radiol Artif Intell. 2023. [DOI](https://doi.org/10.1148/ryai.230024).

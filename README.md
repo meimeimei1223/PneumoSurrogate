@@ -4,7 +4,7 @@
 
 [Inference code and fitted model](PneumoSurrogate194/README.md) · [Verify Table 1 and paired confidence intervals](PneumoSurrogate194/evaluation/README.md)
 
-For this study, use the files inside the **PneumoSurrogate194** directory. The input is one preinsufflation CT. The model predicts displacements at 12 and 15 mmHg relative to a finite element simulation. Inference uses a model fitted to all 194 individuals. The updated evaluation uses group summaries from leave-one-out models fitted to 193 individuals per fold. Use the 2026-12-30 code and weights together. The 2026-12-28 evaluation inputs refer to the prior model.
+For this study, use the files inside the **PneumoSurrogate194** directory. The input is one preinsufflation CT. The model predicts displacements at 12 and 15 mmHg relative to a finite element simulation. Inference uses a model fitted to all 194 individuals. The updated evaluation uses group summaries from leave-one-out models fitted to 193 individuals per fold. Use the code and weights for `20261230-l5-rigid10-pcr-xyz` together. The 2026-12-28 evaluation inputs refer to the prior model.
 
 The package metadata, installation commands and archived releases for v1.0.0 below refer to the earlier 145-person study. The two models have different pressure ranges, alignment and regression methods. The earlier DOI identifies only that release.
 

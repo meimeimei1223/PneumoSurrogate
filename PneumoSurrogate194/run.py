@@ -14,7 +14,7 @@ from lib.predict import infer
 from lib.dome import observed_fields
 
 LIB = Path(__file__).resolve().parent/'lib'
-SHA = '9ef33225ba68a9e3e6a0476a70ec56de2409970a57346128c57c84b2f259d299'
+SHA = 'cd602900636e357cc699d10c4a20066a31d97868e13f70879e066dd7e18bfba7'
 
 def ensure(ok,why):
     if not ok: raise ValueError(why)
@@ -89,7 +89,7 @@ def predict_one(d,out,info):
     info.update(dome_missing=direct==0, dome_input=dome_input, dome_direct=direct,
                 dome_interpolated=added, dome_unresolved=dome_input-direct-added,
                 dome_max_distance_mm=float(fields['nearest_distance_mm'].max()),
-                output_version='20261230-rigid10-pcr-xyz')
+                output_version='20261230-l5-rigid10-pcr-xyz')
     from lib.preview import preview
     preview(d,out,a['pose'],fields)
     with (out/'prediction.npz').open('xb') as file:
